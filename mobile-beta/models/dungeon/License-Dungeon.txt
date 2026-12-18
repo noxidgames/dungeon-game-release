@@ -1,0 +1,7 @@
+KayKit Dungeon Pack 1.1 (FREE, glTF)
+Created/distributed by Kay Lousberg (www.kaylousberg.com)
+
+The zip Chris uploaded had no licence file. KayKit's other packs in this game are
+Creative Commons Zero (CC0), and the KayKit site lists this pack the same way, but
+that has NOT been checked on the pack's own page yet: confirm before a public release.
+Only a few pieces are copied here (see src/game/pack-props.js).

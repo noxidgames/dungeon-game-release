@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Install Dungeon Rush on SteamOS</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #07060a; color: #e8e2f0; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font-size: 18px; line-height: 1.5; }
+    h1 { color: #f3d9a4; }
+    code { display: block; background: #1b1724; border: 1px solid #4a3f63; padding: 1rem; border-radius: 0.5rem; font-size: 16px; word-break: break-all; }
+    button { margin-top: 0.75rem; font-size: 18px; padding: 0.6rem 1.2rem; border-radius: 0.5rem; border: 0; background: #f3d9a4; color: #1a1422; }
+    a { color: #66e0ff; }
+  </style>
+</head>
+<body>
+  <h1>Install Dungeon Rush</h1>
+  <p>On the handheld in Desktop Mode, open <b>Konsole</b>, paste this command and press Enter:</p>
+  <code id="cmd">curl -fsSL https://noxidgames.github.io/dungeon-game-release/install.sh | bash</code>
+  <button id="copy">Copy command</button>
+  <p id="msg"></p>
+  <p><a href="./">Or play the test screen in this browser</a></p>
+  <script>
+    document.getElementById('copy').onclick = async () => {
+      try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent); document.getElementById('msg').textContent = 'Copied! Now paste it into Konsole (right-click, Paste).'; }
+      catch { document.getElementById('msg').textContent = 'Copy did not work here. Select the text above and copy it.'; }
+    };
+  </script>
+</body>
+</html>

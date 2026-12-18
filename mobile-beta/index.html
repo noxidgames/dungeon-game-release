@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <meta name="theme-color" content="#07060a" />
+  <link rel="icon" href="./icon.png" />
+  <title>Dungeon Rush</title>
+  <script type="module" crossorigin src="./assets/main-CtTrRcS6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/input-qD9VIy0B.js">
+  <link rel="stylesheet" crossorigin href="./assets/main--ALre2hK.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="vignette"></div>
+  <div id="flare-flash"></div>
+
+  <div id="hud" hidden>
+    <div class="hud-tl">
+      <div class="hp-label"><span>Health</span><span id="hp-text">100 / 100</span></div>
+      <div class="hp-bar"><div id="hp-fill"></div><div id="hp-lag"></div></div>
+      <div class="xp-bar"><div id="xp-fill"></div></div>
+      <div id="xp-text" class="xp-text">Level 1</div>
+      <div id="key-icon" class="key-icon" hidden>Vault key</div>
+    </div>
+    <div class="hud-tc">
+      <div id="floor-name" class="floor-name">Floor 1</div>
+      <div id="timer" class="timer">0:00</div>
+      <div id="danger" class="danger">Danger 1</div>
+    </div>
+    <div id="boss-bar" class="boss-bar" hidden>
+      <div id="boss-name" class="boss-name">Boss</div>
+      <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+    </div>
+    <div class="hud-tr">
+      <div class="stat"><span class="shard-icon">◆</span> <span id="shards">0</span> <span id="shard-word">shards</span></div>
+      <div class="stat"><span class="gem-icon">◆</span> <span id="gems">0</span> <span id="gem-word">gems</span></div>
+      <div class="stat sub"><span id="kills">0</span> monsters slain</div>
+      <div id="fps" class="sub">-- fps</div>
+    </div>
+    <div class="hud-br">
+      <canvas id="minimap" width="176" height="176"></canvas>
+      <div id="nests-left" class="sub">Nests: 0</div>
+    </div>
+    <div class="hud-bc">
+      <div id="prompt" class="prompt" hidden><span class="ab-key">X</span> <span id="prompt-text">Take the stairs down</span></div>
+      <div id="weapon-bar" class="weapon-bar"></div>
+      <div class="abilities">
+        <div class="ability" id="ab-roll"><div class="ab-fill"></div><span class="ab-key">A</span><span>Roll</span></div>
+        <div class="ability" id="ab-shield" hidden><div class="ab-fill"></div><span class="ab-key">◆</span><span>Shield</span></div>
+        <div class="ability" id="ab-flare"><div class="ab-fill"></div><span class="ab-key">RT</span><span>Flare</span></div>
+      </div>
+    </div>
+    <button id="touch-pause" class="touch-only" aria-label="Pause">❚❚</button>
+    <div id="horde-panel" class="horde-panel" hidden></div>
+    <div id="banner" class="banner"></div>
+  </div>
+
+  <div id="screen-splash" class="splash" aria-label="noxidgames"><img class="splash-logo" src="./noxidgames-logo.svg" alt="noxidgames" /></div>
+
+  <div id="screen-title" class="screen front" hidden>
+    <div class="front-vignette"></div>
+    <div class="ui-stage front-stage">
+      <div class="front-title">Dungeon Game</div>
+      <div class="front-sub">working title</div>
+      <div id="title-menu" class="menu front-menu"></div>
+      <div id="title-last" class="front-last"></div>
+      <div class="front-foot">
+        <div class="meta"><span class="version"></span> <span class="update"></span></div>
+        <div class="pad-hints"><span><span class="pad-btn">A</span>Choose</span><span><span class="pad-btn">B</span>Back</span></div>
+      </div>
+      <div class="front-credit front-credit-l">Idea by Bobby</div>
+      <div class="front-credit front-credit-r">Testing and refinement by Louis</div>
+      <div class="front-brand"><img src="./noxidgames-logo.svg" alt="noxidgames" /><span>A noxidgames game</span></div>
+      <div class="keys-help front-keys">Keyboard: arrows or WASD choose · Enter select · Backspace back</div>
+    </div>
+  </div>
+
+  <div id="screen-select" class="screen" hidden>
+    <div class="front-vignette"></div>
+    <div id="select-labels"></div>
+    <div class="ui-stage front-stage">
+      <div class="select-head">Choose your hero</div>
+      <button id="select-left" class="select-arrow" aria-label="Previous hero">◀</button>
+      <button id="select-right" class="select-arrow" aria-label="Next hero">▶</button>
+      <div class="ui-pan select-panel">
+        <div class="sel-c1">
+          <div id="sel-name" class="sel-name"></div>
+          <div id="sel-epithet" class="sel-epithet"></div>
+          <div id="sel-story" class="sel-story"></div>
+        </div>
+        <div class="sel-c2">
+          <div class="ui-lab">Strengths</div>
+          <div id="sel-bars"></div>
+          <div class="sel-power"><span id="sel-kind" class="ui-tag"></span></div>
+        </div>
+        <div class="sel-c3">
+          <div class="ui-lab">Starts with</div>
+          <div class="sel-kit-row"><div id="sel-weapon-icon" class="sel-ic"></div><div><b id="sel-weapon"></b><br><span id="sel-weapon-text" class="ui-mut"></span></div></div>
+          <div class="sel-kit-row"><div id="sel-special-icon" class="sel-ic"></div><div><b id="sel-special"></b> <span class="ui-mut">(RT)</span><br><span id="sel-special-text" class="ui-mut"></span></div></div>
+          <div class="sel-quirk"><b>Quirk</b> <span id="sel-quirk-text" class="ui-mut"></span></div>
+        </div>
+      </div>
+      <div class="ui-hints select-foot">
+        <span><span class="ui-pad">◀ ▶</span>Hero</span>
+        <button id="select-go"><span class="ui-pad">A</span>Descend</button>
+        <span><span class="ui-pad">B</span>Back</span>
+        <button class="touch-only" data-press="back"><span class="ui-pad">◀</span>Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-pause" class="screen" hidden>
+    <div class="card">
+      <div class="title">Paused</div>
+      <div id="pause-where" class="sub"></div>
+      <div id="pause-menu" class="menu"></div>
+      <div class="meta"><span class="version"></span> <span class="update"></span></div>
+      <div class="hint">▲ ▼ choose · A select · Menu resume</div>
+    </div>
+  </div>
+
+  <div id="screen-tweak" class="screen tweak-screen" hidden></div>
+
+  <div id="screen-map" class="screen" hidden>
+    <div class="card map-card">
+      <div class="title small" id="map-title">Floor 1</div>
+      <canvas id="bigmap" width="560" height="560"></canvas>
+      <div class="legend">
+        <span><i style="background:#ffe9b0"></i>You</span>
+        <span><i style="background:#ff4a5a"></i>Nest</span>
+        <span><i style="background:#ffc46a"></i>Stairs down</span>
+        <span><i style="background:#ffe080"></i>Key</span>
+        <span><i style="background:#c08a4a"></i>Chest</span>
+        <span><i style="background:#7ab8ff"></i>Shrine</span>
+        <span id="map-explored"></span>
+      </div>
+      <button class="touch-btn touch-only" data-press="map">Close map</button>
+      <div class="hint">View or B: close</div>
+    </div>
+  </div>
+
+  <div id="screen-choice" class="screen choice-screen" hidden>
+    <div class="ui-stage" id="choice-stage">
+      <div class="ui-backdrop"></div>
+      <div class="ui-pan choice-pan">
+        <div id="choice-title" class="ui-gt choice-title">Level up!</div>
+        <div id="choice-sub" class="ui-mut choice-sub"></div>
+        <div id="choice-menu" class="menu choices"></div>
+      </div>
+      <div class="ui-hints"><span><span class="ui-pad">▲▼</span>Choose</span><span><span class="ui-pad">A</span>Take it</span></div>
+    </div>
+  </div>
+
+  <div id="screen-floor" class="screen" hidden>
+    <div class="card">
+      <div id="floor-title" class="title">Floor 1 escaped</div>
+      <table class="results">
+        <tr><td>Time on this floor</td><td id="fl-time">0:00</td></tr>
+        <tr><td>Danger reached</td><td id="fl-danger">1</td></tr>
+        <tr><td>Monsters slain</td><td id="fl-kills">0</td></tr>
+        <tr><td>Nests destroyed</td><td id="fl-nests">0</td></tr>
+        <tr><td>Floor explored</td><td id="fl-explored">0%</td></tr>
+        <tr><td>Your level</td><td id="fl-level">1</td></tr>
+        <tr><td>Gems (spend them in the shop)</td><td id="fl-gems">0</td></tr>
+      </table>
+      <div class="press">Press <b>A</b> to visit the shop, then go down to floor <span id="fl-next">2</span></div>
+      <button class="touch-btn touch-only" data-press="confirm">Visit the shop</button>
+      <div class="hint">Each floor down is bigger trouble. Menu: settings</div>
+    </div>
+  </div>
+
+  <div id="screen-shop" class="screen shop-screen" hidden></div>
+
+  <div id="screen-end" class="screen" hidden>
+    <div class="card">
+      <div id="end-title" class="title">You fell</div>
+      <div id="end-flavour" class="sub"></div>
+      <table class="results">
+        <tr><td>Deepest floor</td><td id="end-floor">1</td></tr>
+        <tr><td>Total time</td><td id="end-time">0:00</td></tr>
+        <tr><td>Monsters slain</td><td id="end-kills">0</td></tr>
+        <tr><td>Nests destroyed</td><td id="end-nests">0</td></tr>
+        <tr><td>Level reached</td><td id="end-level">1</td></tr>
+        <tr><td>Gems</td><td id="end-gems">0</td></tr>
+      </table>
+      <div class="press">Press <b>A</b> to start a new run · <b>B</b> for the title screen</div>
+      <div class="touch-row touch-only"><button class="touch-btn" data-press="confirm">New run</button><button class="touch-btn" data-press="back">Title screen</button></div>
+      <div class="hint">Menu: settings</div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07060a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="./icon.png" />
+  <title>Dungeon Game: speed test</title>
+  <script type="module" crossorigin src="./assets/test-DPF2eFnG.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/input-qD9VIy0B.js">
+  <link rel="stylesheet" crossorigin href="./assets/test-XNr_sBJo.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="panel top-left">
+      <div class="title">Dungeon Game</div>
+      <div class="sub">Speed test</div>
+      <div class="exit-hint">Press <b>B</b> or <b>Y</b> to go back to the game (keyboard: Esc)</div>
+      <div id="version" class="version"></div>
+      <div id="update" class="update"></div>
+    </div>
+
+    <div class="panel top-right">
+      <div id="fps" class="fps">-- fps</div>
+      <div id="frame" class="sub">worst frame -- ms</div>
+      <div id="aim-mode" class="sub">Aim: --</div>
+      <div id="input-source" class="sub">Last input: none</div>
+    </div>
+
+    <div class="panel bottom-left" id="pad">
+      <div id="pad-name" class="sub">No controller found.</div>
+      <div class="pad-row">
+        <div class="stick"><div class="stick-label">L</div><div id="ls-dot" class="dot"></div></div>
+        <div class="stick"><div class="stick-label">R</div><div id="rs-dot" class="dot"></div></div>
+        <div>
+          <div id="buttons" class="chips"></div>
+          <div class="triggers">
+            <span>LT</span><div class="bar"><div id="lt-val"></div></div>
+            <span>RT</span><div class="bar"><div id="rt-val"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <span id="act-dodge" class="chip act">Dodge</span>
+        <span id="act-special" class="chip act">Special</span>
+        <span id="act-interact" class="chip act">Interact</span>
+      </div>
+    </div>
+
+    <div class="panel bottom-center interactive">
+      <label id="stress-label" for="stress">Stress test: 0 sprites</label>
+      <input id="stress" type="range" min="0" max="3000" step="50" value="300" />
+      <div class="sub">D-pad ◀ ▶ changes by 50, ▲ ▼ by 500</div>
+    </div>
+
+    <div class="panel top-center help">
+      <span class="pad-help">Move: left stick · Aim: right stick · Dodge: A · Special: RT · Use: X (at the shrine)</span>
+      <span class="key-help">Keys: WASD move · hold mouse to aim · Space dodge · Q special · E use · Esc back to the game</span>
+      <span class="desk-help">Y: back to the game · Hold View + Menu to quit</span>
+    </div>
+
+    <button id="fullscreen" class="interactive">Fullscreen</button>
+  </div>
+
+</body>
+</html>
