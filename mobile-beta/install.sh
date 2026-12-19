@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dungeon Game installer for SteamOS (Legion Go S / Steam Deck).
+# Dungeon Rush installer for SteamOS (Legion Go S / Steam Deck).
 # Run once in Desktop Mode:
 #   curl -fsSL https://noxidgames.github.io/dungeon-game-release/install.sh | bash
 # It downloads the latest game, adds it to the app menu and to Steam.
@@ -16,7 +16,7 @@ DESKTOP_FILE="$HOME/.local/share/applications/dungeon-game.desktop"
 say() { printf '\n\033[1;33m%s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31mSomething went wrong: %s\033[0m\n' "$*"; exit 1; }
 
-say "Dungeon Game installer"
+say "Dungeon Rush installer"
 FIRST_INSTALL=1
 [ -f "$APP" ] && FIRST_INSTALL=0
 
@@ -39,7 +39,7 @@ curl -fsSL -o "$ICON_DIR/dungeon-game.png" "$SITE/icon.png" || true
 cat > "$DESKTOP_FILE" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=Dungeon Game
+Name=Dungeon Rush
 Comment=Top-down dark fantasy dungeon game
 Exec="$APP"
 Icon=dungeon-game
@@ -61,4 +61,4 @@ fi
 
 say "All done! Version $VERSION is installed."
 echo "Go back to Gaming Mode and find \"DungeonGame.AppImage\" in your Library under Non-Steam."
-echo "(You can rename it to \"Dungeon Game\" in Steam: open it, press the gear icon, Properties.)"
+echo "(You can rename it to \"Dungeon Rush\" in Steam: open it, press the gear icon, Properties.)"

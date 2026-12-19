@@ -11,9 +11,9 @@
   <meta name="theme-color" content="#07060a" />
   <link rel="icon" href="./icon.png" />
   <title>Dungeon Rush</title>
-  <script type="module" crossorigin src="./assets/main-CtTrRcS6.js"></script>
+  <script type="module" crossorigin src="./assets/main-2M7IWLdR.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/input-qD9VIy0B.js">
-  <link rel="stylesheet" crossorigin href="./assets/main--ALre2hK.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-D_oXpC2s.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -66,8 +66,7 @@
   <div id="screen-title" class="screen front" hidden>
     <div class="front-vignette"></div>
     <div class="ui-stage front-stage">
-      <div class="front-title">Dungeon Game</div>
-      <div class="front-sub">working title</div>
+      <div class="front-title">Dungeon Rush</div>
       <div id="title-menu" class="menu front-menu"></div>
       <div id="title-last" class="front-last"></div>
       <div class="front-foot">
@@ -122,6 +121,19 @@
       <div id="pause-menu" class="menu"></div>
       <div class="meta"><span class="version"></span> <span class="update"></span></div>
       <div class="hint">▲ ▼ choose · A select · Menu resume</div>
+    </div>
+  </div>
+
+  <div id="screen-tutorial" class="screen" hidden>
+    <div class="card tut-card">
+      <div id="tut-step" class="tut-step"></div>
+      <div id="tut-title" class="title small"></div>
+      <div id="tut-text" class="tut-text"></div>
+      <div class="tut-btns">
+        <button id="tut-skip" class="touch-btn" type="button">Skip</button>
+        <button id="tut-next" class="touch-btn" type="button">Next</button>
+      </div>
+      <div id="tut-hint" class="hint"></div>
     </div>
   </div>
 
